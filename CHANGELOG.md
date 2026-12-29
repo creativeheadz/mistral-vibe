@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- On a terminal that ignores OSC 52 (VTE-based terminals such as GNOME Terminal) with no clipboard tool (`wl-copy`, `xclip`, `xsel`) available, mouse capture now stays off automatically, with a one-time startup notice, so the terminal's native selection, copy and paste work instead of copies silently going nowhere; over SSH the missing OSC 52 support alone triggers the fallback
+
 ## [3.2.9] - 2026-12-23
 
 ### Added

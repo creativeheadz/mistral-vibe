@@ -36,6 +36,8 @@ pub mod key {
     pub const BACKSPACE: &str = "Backspace";
     pub const BACKSPACE_CTRL_C: &str = "Backspace/Ctrl+C";
     pub const CTRL_C: &str = "Ctrl+C";
+    pub const CTRL_SHIFT_C: &str = "Ctrl+Shift+C";
+    pub const CTRL_SHIFT_V: &str = "Ctrl+Shift+V";
     pub const CTRL_J: &str = "Ctrl+J";
     pub const CTRL_X: &str = "Ctrl+X";
     pub const CTRL_F: &str = "Ctrl+F";

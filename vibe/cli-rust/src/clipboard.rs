@@ -1,5 +1,6 @@
 //! Clipboard I/O: the native platform tool, then tmux forwarding or an OSC 52 fallback.
 
+pub mod availability;
 mod tmux;
 
 use std::io::Write;

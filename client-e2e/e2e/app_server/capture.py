@@ -295,6 +295,8 @@ def _environment(
     environment.pop("VIBE_CUSTOM_CONSOLE_URL", None)
     # A host terminal's OSC 7577 token must never leak into unrelated scenarios.
     environment.pop("OSC7577_TOKEN", None)
+    # A host VTE terminal would turn the no-copy-path mouse fallback on in every scenario.
+    environment.pop("VTE_VERSION", None)
     environment.pop("VIBE_INVOCATION_BIN", None)
     # A host tmux would receive copies through `tmux load-buffer` instead of the PTY.
     environment.pop("TMUX", None)

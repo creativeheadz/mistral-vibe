@@ -329,7 +329,10 @@ async fn run(
     // The probe only queries the terminal, so capture can be turned on later with pixel reports.
     vibe_rs::terminal_probe::run();
     // The cached setting decides capture from the first frame; each redraw then follows the live config.
-    let (mut terminal, mut terminal_guard) = terminal::init(startup_config.enable_mouse_capture)?;
+    // A session with no working copy path under capture keeps the terminal's native selection instead.
+    let copy_fallback = vibe_rs::clipboard::availability::probe();
+    let (mut terminal, mut terminal_guard) =
+        terminal::init(startup_config.enable_mouse_capture, copy_fallback)?;
     timings.record("terminal_ready");
 
     // `@` completions follow the move into the worktree: the gate's settle
@@ -379,6 +382,7 @@ async fn run(
     agents::show_startup_agents(&mut app, &startup_config);
     app.view.banner.sync_model_variant(&startup_config);
     app.session.startup_config = startup_config;
+    app.session.mouse_capture_fallback = copy_fallback;
     app.session.tokens = cached_tokens;
     app.subagents.main_tokens = cached_tokens;
     // The API key requirement meets ADR 0016's draw-first

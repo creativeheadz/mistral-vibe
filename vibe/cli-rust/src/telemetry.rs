@@ -244,7 +244,7 @@ pub fn hook_updated(app: &App, action: &str, scope: &str, hook_type: &str, store
 
 /// Ctrl+X entered navigation mode, `landed_on` the conversation, the rail's chips or the input box.
 pub fn navigation_mode_started(app: &App, landed_on: &str) {
-    let mouse = crate::terminal::captures_mouse(app.session.startup_config.enable_mouse_capture);
+    let mouse = crate::terminal::app_captures_mouse(app);
     record(
         app,
         event::NAVIGATION_MODE_STARTED,

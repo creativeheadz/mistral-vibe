@@ -16,6 +16,7 @@ pub mod chat_input;
 pub mod child_env;
 pub mod cli;
 pub mod clipboard;
+pub mod clipboard_hint;
 pub mod clock;
 pub mod code_preview;
 pub mod collapsed_pastes;

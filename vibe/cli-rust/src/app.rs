@@ -257,6 +257,8 @@ pub struct Session {
     pub artifacts_unseen: std::collections::HashSet<String>,
     pub stats: crate::server::SessionStats,
     pub startup_config: StartupConfig,
+    /// Mouse capture is off because capture would leave no working copy path (`clipboard::availability`).
+    pub mouse_capture_fallback: bool,
     pub startup_error: Option<String>,
     /// The `--continue`/`--resume` intent, consumed once after `ready`.
     pub startup_resume: StartupResume,

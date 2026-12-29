@@ -18,8 +18,7 @@ pub fn draw(app: &mut App, f: &mut Frame, area: Rect) {
         width: area.width.saturating_sub(super::transcript::GUTTER),
         ..area
     };
-    let clickable =
-        crate::terminal::captures_mouse(app.session.startup_config.enable_mouse_capture);
+    let clickable = crate::terminal::app_captures_mouse(app);
     let label = LABEL.width() as u16;
     if !clickable || app.view.scroll_target == 0 || area.height < 2 || area.width < label + 2 {
         return;

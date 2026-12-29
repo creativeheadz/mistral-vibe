@@ -78,6 +78,8 @@ mod child_session_events;
 mod clear_history;
 #[path = "units/click_chain.rs"]
 mod click_chain;
+#[path = "units/clipboard_availability.rs"]
+mod clipboard_availability;
 #[path = "units/clipboard_isolation.rs"]
 mod clipboard_isolation;
 #[path = "units/code_preview.rs"]

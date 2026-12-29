@@ -76,6 +76,8 @@ impl Session {
             .env_remove("TMUX")
             .env_remove("STY")
             .env_remove("ZELLIJ")
+            // A host VTE terminal would turn the no-copy-path mouse fallback on.
+            .env_remove("VTE_VERSION")
             .stdin(Stdio::from(slave.try_clone().expect("clone stdin")))
             .stdout(Stdio::from(slave.try_clone().expect("clone stdout")))
             .stderr(Stdio::from(slave));

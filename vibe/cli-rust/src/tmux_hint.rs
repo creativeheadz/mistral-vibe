@@ -65,9 +65,8 @@ pub fn show(app: &mut App) {
 
 /// The links warning, at one startup only, when the terminal opens links: Vibe opens them itself on click while it captures the mouse, except over SSH.
 fn show_links(app: &mut App) {
-    let vibe_opens =
-        crate::terminal::captures_mouse(app.session.startup_config.enable_mouse_capture)
-            && !crate::terminal_detect::is_ssh(&crate::terminal_detect::Env);
+    let vibe_opens = crate::terminal::app_captures_mouse(app)
+        && !crate::terminal_detect::is_ssh(&crate::terminal_detect::Env);
     // The resume picker or a startup prompt closes the box before it is read: keep the one showing for a later startup.
     let unread = app.session.startup_resume == StartupResume::Picker
         || crate::startup::banners::submission_waiting(app);

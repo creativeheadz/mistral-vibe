@@ -25,6 +25,8 @@ pub struct TerminalGuard {
     mouse: bool,
     /// The `enable_mouse_capture` setting last applied.
     configured: bool,
+    /// Capture is off because it would leave no working copy path (`clipboard::availability`).
+    copy_fallback: bool,
     /// Whether `ENABLE_WINDOW_INPUT` was added to the Windows console, to clear on suspend.
     window_input: bool,
     /// Whether VT input was turned off on the Windows console, to turn back on at suspend.
@@ -76,13 +78,19 @@ pub fn captures_mouse(configured: bool) -> bool {
     configured && !crate::tmux::mouse_off()
 }
 
-/// Own the terminal, capturing the mouse only when `captures_mouse(configured)`.
-pub fn init(configured: bool) -> std::io::Result<(Tui, TerminalGuard)> {
+/// Whether the app captures the mouse: the setting and tmux, and no no-copy-path fallback.
+pub fn app_captures_mouse(app: &crate::app::App) -> bool {
+    captures_mouse(app.session.startup_config.enable_mouse_capture)
+        && !app.session.mouse_capture_fallback
+}
+
+/// Own the terminal, capturing the mouse only when `captures_mouse(configured)` and no fallback applies.
+pub fn init(configured: bool, copy_fallback: bool) -> std::io::Result<(Tui, TerminalGuard)> {
     // Own the terminal before arming the guard: a failed `try_init` must not
     // write teardown sequences to a terminal we never took over.
     let terminal = try_init()?;
     crate::tmux::refresh();
-    let mouse = captures_mouse(configured);
+    let mouse = captures_mouse(configured) && !copy_fallback;
     crate::mouse::pixels::set_capture(mouse);
     let mut guard = TerminalGuard {
         active: true,
@@ -90,6 +98,7 @@ pub fn init(configured: bool) -> std::io::Result<(Tui, TerminalGuard)> {
         other_keys: false,
         mouse,
         configured,
+        copy_fallback,
         window_input: false,
         vt_input: false,
     };
@@ -222,7 +231,7 @@ impl TerminalGuard {
     /// Follow `enable_mouse_capture` live; while suspended, only `resume` applies it.
     pub fn set_mouse_capture(&mut self, configured: bool) -> std::io::Result<()> {
         self.configured = configured;
-        let enabled = captures_mouse(configured);
+        let enabled = captures_mouse(configured) && !self.copy_fallback;
         if enabled == self.mouse {
             return Ok(());
         }
@@ -295,7 +304,7 @@ impl TerminalGuard {
         execute!(std::io::stdout(), EnterAlternateScreen, Hide)?;
         // tmux's `mouse` option may have changed while suspended.
         crate::tmux::refresh();
-        self.mouse = captures_mouse(self.configured);
+        self.mouse = captures_mouse(self.configured) && !self.copy_fallback;
         crate::mouse::pixels::set_capture(self.mouse);
         self.enable_raw_modes()
     }

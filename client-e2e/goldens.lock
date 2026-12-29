@@ -1403,6 +1403,10 @@ mouse_capture/enabled_live eb4c97915043
 
 mouse_capture/mouse_after_editor f017ea2887ed
 
+mouse_capture/no_copy_path_fallback 639bec96f22f
+
+mouse_capture/no_copy_path_fallback_remembered f017ea2887ed
+
 mouse_capture/tmux_mouse_off_hint 617f7b577915
 
 mouse_capture/tmux_mouse_off_hint_dismissed a154bd26637f

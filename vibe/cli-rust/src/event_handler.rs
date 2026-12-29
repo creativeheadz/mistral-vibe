@@ -261,6 +261,7 @@ fn apply_ready(
     crate::skills_browser::notify_updates(app, client, &runtime);
     notices::show_config_issues(app, &runtime);
     crate::tmux_hint::show(app);
+    crate::clipboard_hint::show(app);
     // `--resume` without an id opens the Sessions page: the prompt waits for
     // the session the user opens, or is dropped when they leave the page. The
     // page is known before the banners mount, so what's new waits for a fresh
@@ -333,7 +334,7 @@ fn record_startup(app: &mut App, attach: &startup::Attach, is_cold_start: bool) 
         "is_resuming_session": matches!(attach, startup::Attach::Resumed(_)),
         "prompt_for_workspace_trust": app.session.trust_prompted,
         "is_cold_start": is_cold_start,
-        "mouse_capture": app.session.startup_config.enable_mouse_capture,
+        "mouse_capture": crate::terminal::app_captures_mouse(app),
         "vim_keybindings": app.vim.enabled,
         "environment": crate::telemetry::environment::properties(),
     }));

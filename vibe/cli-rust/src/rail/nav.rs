@@ -258,7 +258,7 @@ fn activate(app: &mut App, client: &Arc<Client>) {
 
 /// The composer border's hints: navigation mode's keys, or how to enter it when no mouse can click.
 pub fn hints(app: &App) -> Option<Vec<Hint>> {
-    let mouse = crate::terminal::captures_mouse(app.session.startup_config.enable_mouse_capture);
+    let mouse = crate::terminal::app_captures_mouse(app);
     let idle_prompt = crate::input::composer_reachable(app) && app.chat_input.input.is_empty();
     // The rail's own lead hint already names Ctrl+X when the last frame painted it.
     if !mouse && idle_prompt && !app.rail.hint_painted {
